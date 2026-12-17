@@ -39,8 +39,11 @@ body {
     padding: 5px;
     cursor: pointer;
     border-radius: 3px;
+    /* Reserve the selection border's space so selecting doesn't shift icons */
+    border: 1px dotted transparent;
     text-align: center;
     transition: background 0.1s;
+    user-select: none;
 }
 
 .desktop-icon:hover {
@@ -49,7 +52,7 @@ body {
 
 .desktop-icon.selected {
     background: rgba(11, 97, 255, 0.5);
-    border: 1px dotted rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 0.8);
 }
 
 .desktop-icon:active {
@@ -469,12 +472,15 @@ body {
     flex-wrap: wrap;
     gap: 15px;
     align-items: flex-start;
+    align-content: flex-start;
     justify-content: flex-start;
     background: white;
     overflow-y: auto;
+    scrollbar-gutter: stable;
 }
 
 .folder-item {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -491,6 +497,8 @@ body {
 .folder-item:hover {
     background: #E8F4FE;
     border: 1px solid #B8D6FB;
+    border-radius: 3px 3px 0 0;
+    z-index: 2;
 }
 
 .folder-icon {
@@ -503,10 +511,21 @@ body {
     margin-bottom: 4px;
 }
 
+/* Shown on hover as a drop-down overlay so it doesn't push other items around */
 .folder-desc {
     font-size: 10px;
     color: #666;
     display: none;
+    position: absolute;
+    top: 100%;
+    left: -1px;
+    right: -1px;
+    margin: 0;
+    padding: 0 8px 8px;
+    background: #E8F4FE;
+    border: 1px solid #B8D6FB;
+    border-top: none;
+    border-radius: 0 0 3px 3px;
 }
 
 .folder-item:hover .folder-desc {
